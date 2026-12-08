@@ -258,12 +258,16 @@
           <span class="gd-dot g"></span>
           <span class="gd-url">homemade-boutique-4dd3b.containers.snapdeploy.app</span>
         </div>
-        <div class="gd-live-frame" id="hbLiveFrame">
+        <div class="gd-live-frame" id="hbLiveFrame" style="position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#FDF9F6;">
           <iframe
+            id="hbLiveIframe"
             src="https://homemade-boutique-4dd3b.containers.snapdeploy.app/"
             title="HomeBoutique Live Preview"
+            width="1280"
+            height="800"
             scrolling="no"
-            loading="lazy"></iframe>
+            loading="lazy"
+            style="position:absolute;top:0;left:0;width:1280px;height:800px;max-width:none;border:0;transform-origin:top left;transform:scale(0.45);pointer-events:none;background:#FDF9F6;"></iframe>
         </div>
       </a>
     </div>
@@ -302,10 +306,16 @@
   <script>
     (function () {
       var box = document.getElementById('hbLiveFrame');
-      if (!box) return;
-      function fit() { box.style.setProperty('--frame-scale', (box.clientWidth / 1280).toFixed(4)); }
+      var frame = document.getElementById('hbLiveIframe');
+      if (!box || !frame) return;
+      function fit() {
+        var w = box.clientWidth;
+        if (w > 0) frame.style.transform = 'scale(' + (w / 1280).toFixed(4) + ')';
+      }
       fit();
       window.addEventListener('resize', fit);
+      window.addEventListener('load', fit);
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
     })();
   </script>
   
